@@ -17,6 +17,14 @@ export default {
             return await Counting.default.run(bridge, bot, message);
         if (message.channel === bridge.guesstowinChannel)
             return await Guesstowin.default.run(bridge, bot, message);
+        if (message.channel === bridge.welcomeChannel) {
+            const res = await fetch(`https://isle-of-ducks.vercel.app/api/filterforwardmessage?channelid=${bridge.welcomeChannel.id}&messageid=${message.id}`, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${process.env.VERCEL_API_KEY}`
+                }
+            });
+        }
         if (
             message.channel === bridge.mineflayerDuck.officerChannel ||
             message.channel === bridge.mineflayerDuckling.officerChannel

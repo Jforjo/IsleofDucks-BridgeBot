@@ -3,6 +3,44 @@ import getMuseum from "./museum.ts";
 import getProfiles from "./profile.ts";
 import getUsernameOrUUID from "./uuid.ts";
 
+export async function getNPCPrices(): Promise<
+    {
+        success: true;
+        items: Record<string, number>;
+    } | {
+        success: false;
+        message: string;
+    }
+> {
+    const res = await fetch("https://api.hypixel.net/v2/resources/skyblock/items");
+    try {
+        const data = await res.json();
+        if (!data.success) {
+            return {
+                success: false,
+                message: 'Failed to fetch NPC prices'
+            };
+        }
+        const items: Record<string, number> = {};
+        for (const item of data.items) {
+            if (item.npc_sell_price) {
+                // items[item.name.toUpperCase().replaceAll(' ', '_')] = item.npc_sell_price;
+                items[item.id] = item.npc_sell_price;
+            }
+        }
+        return {
+            success: true,
+            items
+        };
+    } catch (error) {
+        console.log("Failed to parse getNPCPrices data", error);
+        return {
+            success: false,
+            message: "Failed to fetch NPC prices data"
+        }
+    }
+}
+
 export default async function getNetworth(
     query: string
 ): Promise<

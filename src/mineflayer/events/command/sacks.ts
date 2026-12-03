@@ -28,6 +28,6 @@ export default {
         if (!networth.success) {
             return bot.chat(`${channel} ${networth.message}`, bridge, "Failed to send sack networth error message", bot.name);
         }
-        bot.chat(`${channel} ${networth.username}'s sacks: ${formatNumber(networth.networth)}`, bridge, "Failed to send sack networth message", bot.name);
+        bot.chat(`${channel} ${networth.username}'s sacks: ${formatNumber(networth.networth)}${networth.networthNPC ? ` | NPC: ${formatNumber(networth.networthNPC)}` : ''}`, bridge, "Failed to send sack networth message", bot.name);
     }
 } as BotEvent;

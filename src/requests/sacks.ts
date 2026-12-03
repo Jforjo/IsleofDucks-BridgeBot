@@ -2,6 +2,7 @@ import { ProfileNetworthCalculator } from "skyhelper-networth";
 import getMuseum from "./museum.ts";
 import getProfiles from "./profile.ts";
 import getUsernameOrUUID from "./uuid.ts";
+import { getNPCPrices } from "./networth.ts";
 
 export default async function getSacksNetworth(
     query: string
@@ -10,6 +11,7 @@ export default async function getSacksNetworth(
         success: true;
         username: string;
         networth: number;
+        networthNPC?: number
     } | {
         success: false;
         message: string;
@@ -39,6 +41,20 @@ export default async function getSacksNetworth(
     const networth = await networthManager.getNetworth({
         onlyNetworth: true,
     });
+
+    const NPCPrices = await getNPCPrices();
+    if (NPCPrices.success) {
+        const networthNPC = await networthManager.getNetworth({
+            onlyNetworth: true,
+            prices: NPCPrices.items
+        });
+        return {
+            success: true,
+            username: user.name,
+            networth: networth.types.sacks.total,
+            networthNPC: networthNPC.types.sacks.total
+        }
+    }
 
     return {
         success: true,
